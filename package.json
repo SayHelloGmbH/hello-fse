@@ -10,6 +10,7 @@
 		"start": "run-p start:js start:css",
 		"start:js": "wp-scripts build --watch",
 		"start:css": "gulp",
+		"version:blocks": "node .build/scripts/block-versions.js",
 		"lint:js": "wp-scripts lint-js .build/assets/scripts",
 		"lint:css": "wp-scripts lint-style '.build/assets/styles/**/*.scss'"
 	},

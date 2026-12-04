@@ -45,6 +45,7 @@ JavaScript is bundled by `@wordpress/scripts` (Webpack) using `webpack.config.js
 	- `npm start` — builds, then watches JavaScript (Webpack) and CSS/SVG (Gulp) in parallel. Both watchers use polling for reliable watching on network volumes.
 	- `npm run build:js`, `npm run build:css`, `npm run build:svg` — build one asset type.
 	- `npm run lint:js`, `npm run lint:css` — lint the sources using the `@wordpress/scripts` defaults.
+	- `npm run version:blocks` — updates the version in the `block.json` of every custom block (see _Block versions_ below). Add `-- --dry-run` to only show what would change.
 
 - Scripts (`webpack.config.js`):
 	- Each folder in `.build/assets/scripts/` which contains an `index.js` becomes its own bundle, e.g. `ui/index.js` → `assets/scripts/ui.js`.
@@ -61,6 +62,12 @@ JavaScript is bundled by `@wordpress/scripts` (Webpack) using `webpack.config.js
 
 - SVG optimisation (`.build/gulp/task-svg.mjs`):
 	- Minifies `.svg` files in `assets/` (skips already-minified `*.min.svg`) and writes `*.min.svg` next to the originals.
+
+- Block versions (`.build/scripts/block-versions.js`):
+	- WordPress uses the `version` in a block's `block.json` to cache-bust the block's CSS and JavaScript. The script sets it to the time of the block's last change, in the format `yyyymmddhhmmss` (local time).
+	- If the block has uncommitted files, the newest modification time among them is used. Otherwise, the time of the last commit which changed the block is used. `block.json` itself is ignored in both cases, so running the script again gives the same result.
+	- It runs automatically at the end of the block styles task (Gulp) and after each successful build of the block scripts (Webpack), including in watch mode. Saving only a `block.json` doesn't trigger it, so a version edited by hand stays as it is until the next change to the block.
+	- Without a `src/Blocks/` folder, the script does nothing.
 
 ### Enqueuing the assets
 
