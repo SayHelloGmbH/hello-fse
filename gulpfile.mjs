@@ -4,6 +4,7 @@
  */
 import gulp from 'gulp';
 
+import { updateBlockVersions } from './.build/scripts/block-versions.js';
 import { task as taskBlockStyles } from './.build/gulp/task-block-styles.mjs';
 import { task as taskStyles } from './.build/gulp/task-styles.mjs';
 import { task as taskSvg } from './.build/gulp/task-svg.mjs';
@@ -23,7 +24,12 @@ const config = {
 	},
 };
 
-export const block_styles = () => taskBlockStyles(config);
+// The version in block.json is used to cache-bust the block assets, so it follows the build
+const block_versions = (done) => {
+	updateBlockVersions();
+	done();
+};
+export const block_styles = gulp.series(() => taskBlockStyles(config), block_versions);
 export const theme_styles = () => taskStyles(config);
 export const styles = gulp.parallel(theme_styles, block_styles);
 export const svg = () => taskSvg(config);

@@ -11,6 +11,7 @@
 import fs from 'fs';
 import path from 'path';
 import defaultConfig from '@wordpress/scripts/config/webpack.config.js';
+import { updateBlockVersions } from './.build/scripts/block-versions.js';
 
 const __dirname = import.meta.dirname;
 
@@ -53,6 +54,29 @@ const plugins = (defaultConfig.plugins ?? []).filter(
 	(plugin) => plugin && !['CopyPlugin', 'PhpFilePathsPlugin'].includes(plugin.constructor.name)
 );
 
+// After each successful build of the block scripts (also in watch mode), the version in block.json
+// follows the last change, because it is used to cache-bust the block assets.
+// block.json is imported by some block scripts, but only the block name ends up in the bundle, so the
+// bundle stays the same after the version changed and webpack doesn't write it again (no endless loop).
+const blockVersionsPlugin = {
+	apply(compiler) {
+		compiler.hooks.done.tap('BlockVersionsPlugin', (stats) => {
+			if (stats.hasErrors()) {
+				return;
+			}
+
+			// Saving a block.json (which some block scripts import) triggers a rebuild in watch mode.
+			// The version must not be changed by that, so that a version which was edited by hand stays.
+			const modifiedFiles = compiler.modifiedFiles ? [...compiler.modifiedFiles] : [];
+			if (modifiedFiles.length && modifiedFiles.every((file) => path.basename(file) === 'block.json')) {
+				return;
+			}
+
+			updateBlockVersions();
+		});
+	},
+};
+
 const baseConfig = {
 	...defaultConfig,
 	plugins,
@@ -77,6 +101,7 @@ const configs = [
 if (Object.keys(blockEntries).length) {
 	configs.push({
 		...baseConfig,
+		plugins: [...plugins, blockVersionsPlugin],
 		entry: blockEntries,
 		output: {
 			...defaultConfig.output,
