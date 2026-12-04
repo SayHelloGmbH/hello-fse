@@ -75,7 +75,7 @@ body {
   --checkbox-size-small: var(--wp--preset--spacing--regular);
   --field-border: 1px solid var(--wp--preset--color--light-gray);
   --field-radius: var(--global-radius);
-  --checkbox-radius: rem-calc(2px);
+  --checkbox-radius: calc(2rem / 16);
   --checkbox-background-color: var(--wp--preset--color--white);
   --checkbox-checked-background-color: var(--wp--preset--color--primary);
   --checkbox-checked-border-color: var(--wp--preset--color--primary);
@@ -521,14 +521,8 @@ body {
 }
 
 body {
-  --c-masthead-height: rem-calc(85px);
   --c-masthead-padding-top: var(--wp--preset--spacing--medium);
   --c-masthead-padding-bottom: var(--c-masthead-padding-top);
-}
-@media screen and (min-width: 80em) {
-  body {
-    --c-masthead-height: rem-calc(104px);
-  }
 }
 
 .c-masthead {
@@ -593,6 +587,39 @@ body {
 .c-menu__entrylink {
   display: block;
   padding: 0.5em 1em;
+}
+
+.c-mobilemenu {
+  display: block;
+  pointer-events: none;
+  box-sizing: border-box;
+  position: fixed;
+  top: var(--c-masthead--height, 0px);
+  left: 0;
+  width: 100%;
+  height: 100dvh;
+  transform: translateX(100%);
+  opacity: 0;
+  z-index: 2;
+  overflow: auto;
+  transition: transform 600ms ease, opacity 800ms ease;
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  .c-mobilemenu {
+    transition: none;
+  }
+}
+body.admin-bar .c-mobilemenu {
+  top: calc(var(--c-masthead--height, 0px) + var(--wp-admin--admin-bar--height, 0px));
+}
+.c-mobilemenu[aria-hidden=false] {
+  pointer-events: auto;
+  transform: translateX(0);
+  opacity: 1;
+}
+
+html:has(.c-mobilemenu[aria-hidden=false]) {
+  overflow: hidden;
 }
 
 .wp-site-blocks__inner {

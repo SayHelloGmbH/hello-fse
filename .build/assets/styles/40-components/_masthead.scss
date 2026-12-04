@@ -1,13 +1,10 @@
-@use '../10-tools/mixins/breakpoints' as mixins_breakpoints;
+// --c-masthead--height is the measured height of the masthead. It is set on <html>
+// by scripts/ui/masthead.js, so it must not be declared here: a value on body would
+// override it for the whole page.
 
 body {
-	--c-masthead-height: #{rem-calc(85px)};
 	--c-masthead-padding-top: var(--wp--preset--spacing--medium);
 	--c-masthead-padding-bottom: var(--c-masthead-padding-top);
-
-	@include mixins_breakpoints.breakpoint(laptop) {
-		--c-masthead-height: #{rem-calc(104px)};
-	}
 }
 
 .c-masthead {

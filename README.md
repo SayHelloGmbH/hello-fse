@@ -62,6 +62,13 @@ JavaScript is bundled by `@wordpress/scripts` (Webpack) using `webpack.config.js
 - SVG optimisation (`.build/gulp/task-svg.mjs`):
 	- Minifies `.svg` files in `assets/` (skips already-minified `*.min.svg`) and writes `*.min.svg` next to the originals.
 
+### Conventions in the styles
+
+- **Pixels to rem**: convert with native CSS, e.g. `calc(85rem / 16)` for 85px (1rem is 16px). Keep the pixel value in a comment if it helps. Sass simplifies the calculation in normal properties (`5.3125rem`); in custom properties (`--foo: …`) it is left as it is and the browser works it out.
+- **Fallbacks in `var()`**: use `0px` rather than a unitless `0`, e.g. `var(--wp-admin--admin-bar--height, 0px)`. A unitless `0` is invalid in `calc()` sums, and a fallback which is valid on its own today may end up in a `calc()` later.
+- **Build contexts**: `ui.scss` (frontend) and `admin-editor.scss` (Block and Site Editors) are compiled from the same partials. Wrap rules which belong in only one of them in `@include context.view { … }` or `@include context.edit { … }` (see `.build/assets/styles/10-tools/mixins/_context.scss`). For example, the mobile menu (`.c-mobilemenu`) is only styled in the frontend: in the editors it is shown in place, so that its content can be edited.
+- **Masthead height**: `--c-masthead--height` is the measured height of the masthead (`.c-masthead`). It is set on `<html>` by `.build/assets/scripts/ui/masthead.js`, which uses a `ResizeObserver`, so the value follows every change in the size of the masthead: the viewport, web fonts which load later, images, or content added by other scripts. Use it for anything which must line up with the fixed masthead, e.g. `top: var(--c-masthead--height, 0px)`. Don't declare it in the stylesheets: a value on `body` or any other element would override the measured value for everything inside it. It is not available in the editors, where `ui.js` isn't loaded.
+
 ### Enqueuing the assets
 
 Assets (JavsScript and CSS) get enqueued in three places. 
