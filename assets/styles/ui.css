@@ -75,7 +75,7 @@ body {
   --checkbox-size-small: var(--wp--preset--spacing--regular);
   --field-border: 1px solid var(--wp--preset--color--light-gray);
   --field-radius: var(--global-radius);
-  --checkbox-radius: rem-calc(2px);
+  --checkbox-radius: calc(2rem / 16);
   --checkbox-background-color: var(--wp--preset--color--white);
   --checkbox-checked-background-color: var(--wp--preset--color--primary);
   --checkbox-checked-border-color: var(--wp--preset--color--primary);
@@ -521,13 +521,13 @@ body {
 }
 
 body {
-  --c-masthead-height: rem-calc(85px);
+  --c-masthead-height: calc(85rem / 16);
   --c-masthead-padding-top: var(--wp--preset--spacing--medium);
   --c-masthead-padding-bottom: var(--c-masthead-padding-top);
 }
 @media screen and (min-width: 80em) {
   body {
-    --c-masthead-height: rem-calc(104px);
+    --c-masthead-height: calc(104rem / 16);
   }
 }
 

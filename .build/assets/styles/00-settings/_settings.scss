@@ -1,8 +1,4 @@
-// The "rem-base" font size is always 16px.
-// It must be a unitless pixel value, so that the calculation function rem-calc works.
-$rem-base: 16 !default;
-
-$rem-font-size: $rem-base + 0px;
+// To convert pixels to rem, use native CSS: calc(85rem / 16) for 85px (1rem is 16px).
 
 $breakpoints: (
 	zero: 0,
