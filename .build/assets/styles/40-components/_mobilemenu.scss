@@ -6,7 +6,7 @@
 		pointer-events: none;
 		box-sizing: border-box;
 		position: fixed;
-		top: var(--masthead--height);
+		top: var(--c-masthead--height, 0px);
 		left: 0;
 		// Don't use "right" here: it creates a scroll overflow
 		width: 100%;
@@ -22,7 +22,7 @@
 		}
 
 		body.admin-bar & {
-			top: calc(var(--masthead--height) + var(--wp-admin--admin-bar--height));
+			top: calc(var(--c-masthead--height, 0px) + var(--wp-admin--admin-bar--height, 0px));
 		}
 
 		&[aria-hidden='false'] {
