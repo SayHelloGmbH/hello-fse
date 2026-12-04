@@ -35,5 +35,8 @@
 	},
 	"browserslist": [
 		"> 1%"
-	]
+	],
+	"dependencies": {
+		"@sayhellogmbh/maybe-set-link-target": "github:SayHelloGmbH/npmjs-maybe-set-link-target"
+	}
 }
