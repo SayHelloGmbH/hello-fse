@@ -632,39 +632,6 @@
   padding: 0.5em 1em;
 }
 
-.editor-styles-wrapper .c-mobilemenu {
-  display: block;
-  pointer-events: none;
-  box-sizing: border-box;
-  position: fixed;
-  top: var(--c-masthead--height, 0px);
-  left: 0;
-  width: 100%;
-  height: 100dvh;
-  transform: translateX(100%);
-  opacity: 0;
-  z-index: 2;
-  overflow: auto;
-  transition: transform 600ms ease, opacity 800ms ease;
-}
-@media screen and (prefers-reduced-motion: reduce) {
-  .editor-styles-wrapper .c-mobilemenu {
-    transition: none;
-  }
-}
-.editor-styles-wrapper body.admin-bar .c-mobilemenu {
-  top: calc(var(--c-masthead--height, 0px) + var(--wp-admin--admin-bar--height, 0px));
-}
-.editor-styles-wrapper .c-mobilemenu[aria-hidden=false] {
-  pointer-events: auto;
-  transform: translateX(0);
-  opacity: 1;
-}
-
-.editor-styles-wrapper html:has(.c-mobilemenu[aria-hidden=false]) {
-  overflow: hidden;
-}
-
 .editor-styles-wrapper .wp-site-blocks__inner {
   display: flex;
   flex-direction: column;

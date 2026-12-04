@@ -1,6 +1,6 @@
 @use '../10-tools/mixins/context';
 
-@include context.edit {
+@include context.view {
 	.c-mobilemenu {
 		display: block;
 		pointer-events: none;
